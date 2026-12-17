@@ -844,7 +844,7 @@ html[data-theme="light"] .field textarea:focus{border-color:#8a5a10;box-shadow:0
         <div class="badges"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Data Visualization</span></div>
         <div class="stack-actions">
           <button class="btn btn-solid" data-open-room="dmart">Step inside the door</button>
-          <button class="btn btn-outline" disabled aria-disabled="true">Link coming soon</button>
+          <a class="btn btn-outline" href="https://github.com/Levinkumar12/dmart-sales-analytics-dashboard" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>
       </article>
       <article class="stack-card c3">
@@ -1146,6 +1146,7 @@ html[data-theme="light"] .field textarea:focus{border-color:#8a5a10;box-shadow:0
         "Evaluated monthly and yearly sales performance using Power Query data cleaning, DAX measures, dynamic filters, and visualizations for drill-down insights."
       ],
       tech:["Power BI","Power Query","DAX","Data Visualization"],
+      github:"https://github.com/Levinkumar12/dmart-sales-analytics-dashboard",
       galleryLabel:"DMart Sales Analytics Dashboard screenshots",
       stackHint:"scroll \u2014 the dashboard views stack up",
       finaleTitle:"That\u2019s the DMart tour.",
@@ -1257,9 +1258,9 @@ html[data-theme="light"] .field textarea:focus{border-color:#8a5a10;box-shadow:0
         + "<p>" + esc(r.finaleText || "") + "</p>"
         + '<div class="finale-actions">'
         + (r.live ? '<a class="btn btn-solid" href="' + esc(r.live) + '" target="_blank" rel="noopener noreferrer">Visit live site \u2197</a>' : "")
-        + (r.github ? '<a class="btn btn-outline" href="' + esc(r.github) + '" target="_blank" rel="noopener noreferrer">View on GitHub \u2197</a>' : "")
-        + '<button class="btn ' + (r.live ? "btn-outline" : "btn-solid") + '" id="finaleBack">\u2190 Back to the doors</button>'
-        + (r.live ? "" : '<button class="btn btn-outline" disabled aria-disabled="true">Link coming soon</button>')
+        + (r.github ? '<a class="btn ' + (r.live ? "btn-outline" : "btn-solid") + '" href="' + esc(r.github) + '" target="_blank" rel="noopener noreferrer">View on GitHub \u2197</a>' : "")
+        + '<button class="btn ' + ((r.live || r.github) ? "btn-outline" : "btn-solid") + '" id="finaleBack">\u2190 Back to the doors</button>'
+        + ((r.live || r.github) ? "" : '<button class="btn btn-outline" disabled aria-disabled="true">Link coming soon</button>')
         + "</div></div>";
     }
     if(!cream && r.tech.length){
@@ -1486,62 +1487,80 @@ html[data-theme="light"] .field textarea:focus{border-color:#8a5a10;box-shadow:0
     window.location.href = "mailto:levinkumar384@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 
-  /* Download CV (generated from resume content, phone omitted) */
-  var resumeText = [
-    "LEVIN KUMAR",
-    "Vellore, India",
-    "Email: levinkumar384@gmail.com",
-    "GitHub: https://github.com/Levinkumar12",
-    "",
-    "CAREER OBJECTIVE",
-    "Entry-level Software Developer role using Python, Django, HTML, CSS, JavaScript, and MySQL.",
-    "",
-    "EDUCATION",
-    "B.Tech, Artificial Intelligence and Data Science (2023-2027)",
-    "Global Institute of Engineering and Technology",
-    "CGPA: 8.0 / 10.0",
-    "Higher Secondary (State Board), 2023 - 78%",
-    "",
-    "EXPERIENCE",
-    "AI and ML Intern - Strydo Technologies (20 Jun 2025 - 24 Jul 2025)",
-    "- Data science workflows with Python, SQL, Pandas, NumPy, Matplotlib, Scikit-learn, and TensorFlow.",
-    "- Data cleaning, exploratory data analysis (EDA), and basic ML models in Jupyter Notebook.",
-    "",
-    "PROJECTS",
-    "Vehicle Service Management System",
-    "Technologies: Python, Django, MySQL, HTML, CSS, JavaScript, Bootstrap 5",
-    "- Developed a web-based platform for managing vehicle service requests for cars and bikes.",
-    "- Implemented role-based authentication with separate customer and mechanic dashboards.",
-    "- Integrated service booking, request management, and database operations using Django and MySQL.",
-    "",
-    "DMart Sales Analytics Dashboard",
-    "Tech Stack: Power BI, Power Query, DAX, Data Visualization",
-    "- Developed an interactive sales analytics dashboard to monitor business performance, analyze customer purchasing behavior, and identify product category trends.",
-    "- Evaluated monthly and yearly sales performance using Power Query data cleaning, DAX measures, dynamic filters, and visualizations for drill-down insights.",
-    "",
-    "SKILLS",
-    "Languages: Python, Java (basic)",
-    "Frontend: HTML, CSS, JavaScript, Bootstrap",
-    "Backend: Django, Django ORM, REST API",
-    "Databases: MySQL, MongoDB",
-    "Libraries: NumPy, Pandas, Matplotlib",
-    "Data Visualization: Power BI",
-    "Tools: VS Code, PyCharm, Jupyter Notebook, MySQL Workbench, GitHub, WordPress",
-    "",
-    "CERTIFICATIONS",
-    "- L&T EduTech: Tools and Techniques for Data Science Management",
-    "- L&T EduTech: Machine Learning Fundamentals",
-    "- Forage: GenAI Powered Data Analytics Job Simulation (Tata)",
-    "- Forage: Data Analytics Job Simulation (Deloitte)",
-    "- Infosys: Introduction to Data Science",
-    ""
-  ].join("\n");
+  /* Download CV: Levin's uploaded resume PDF, embedded so the single file works anywhere */
+  var resumePdfBase64 = [
+    "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0Yx",
+    "IDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDYgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0",
+    "aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5k",
+    "b2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9UaW1lcy1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAv",
+    "U3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9UaW1lcy1Sb21hbiAvRW5j",
+    "b2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAg",
+    "b2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2xldmlua3VtYXIxMi5naXRodWIuaW8vbGV2",
+    "aW4ta3VtYXItcG9ydGZvbGlvLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAzMTUuMDc4MyA3NzAuMjg5OCA1MDguMTUy",
+    "MyA3ODIuODg5OCBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNiAwIG9iago8PAovQmFzZUZvbnQgL1Rp",
+    "bWVzLUl0YWxpYyAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjQgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250",
+    "Cj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Bbm5vdHMgWyA1IDAgUiBdIC9Db250ZW50cyAxMSAwIFIgL01lZGlhQm94IFsgMCAwIDU5",
+    "NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxMCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYg",
+    "L1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+",
+    "PgplbmRvYmoKOCAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDEwIDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRv",
+    "YmoKOSAwIG9iago8PAovQXV0aG9yIChMZXZpbiBLdW1hciBTKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjE3MTEyNTU5KzA1JzAw",
+    "JykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjE3MTEyNTU5KzA1JzAw",
+    "JykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVj",
+    "aWZpZWRcKSkgL1RpdGxlIChMZXZpbiBLdW1hciAtIFJlc3VtZSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxMCAwIG9iago8",
+    "PAovQ291bnQgMSAvS2lkcyBbIDcgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMSAwIG9iago8PAovRmlsdGVyIFsgL0FT",
+    "Q0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyNjMxCj4+CnN0cmVhbQpHYXUwRj5CQU4+JnE5U1lrYS1ASlM8PVVZ",
+    "I1IjVFtDaUZ0QjQyYmc9SDE5ISIyKSZHcTZVaTsmW2VAYjZSWlJTMSMyLSRbPTR1NjtiaCc+Z3JqcC0mMzhmPSZJUlhYWkZVN0dT",
+    "PyNWcTRCQWlXcCYpZGN1aVBrTyFbczY+PjZJPjhoOjhjaXQuKFQsJWlLdFIpSVc2QltdM2hdSUAwNW45NGBLLmZXTktSS208JWEy",
+    "bXJsS3QwU1tTXG43REBwXl0vPDJIYUcwaCtUKUgmczU8SkQ2XEZtZm8+VGw3bkNxNlxddVBVLGxlLWducDNrXWdSYSQzZFtxVTEt",
+    "clZeUkg+ZlVfckgkMk1BVVsqLlZoZkR1JyVmP0Q7ZjlAcXBLWkljR3MpIj49YjNWWUVuLjFKMzwmO0BoXCxtblNJYmpFTW9wOGhE",
+    "bj4+TylGL2cjL2U+RDY9XFU4K28/YG5RRmxyQUhcayMia09HIkwwQ1FNLltUS3JzMDk0NGghRUVSVDdTJG0rQlZwImVPUSouQWRs",
+    "RS91Nz4tKGltM2ZOYnEqPSRTcnVcRFpNOSJCblJQcDQ/PGEqKzFJR1xQQmNjW0BMQUVwLSQibk8rVGZDOjMsYEZYNGQsKyY4bi5c",
+    "MCwuXCpLZVgsWzZdPGFaYls4dEZMc1o5TTtVSEFBLXQrZ2okNW9VW2o6Umk5cWE7JGA3Kz5JNDw+SGZcTzxROytUKismJj5mbEBa",
+    "X19qMWREcS4wblxCUGxGUkUzZU5RXUNJPzRPN2pfQDQkayI5QmJcI2AhUmZsNnFTMS8qMF5ILz4tVFkpPj9HcE5AMlI8JmAybSht",
+    "SylSXkdrSkRoa18nRl1qR2FNXCgwdFxUMkUmM25hRShBSmkma1RaNFFCRClvNDhEIkVUKmFOMV4+SVRdQU8sQisyPFpsbC8tYjIq",
+    "ViVULTlBKF1faDg+PDRTIl0kXzs4V2VQQUY8dTAoZjtTYDNhdWk+LTY5LTgmVkwjM1VVSilrKjhbTDx1O2o7J3RtaCRVKlBHQWQo",
+    "N0FfP0xlOlBxczEnRT4iRWMiZDkpYy5BJ1w2cmNAbzY0VXFgQ0FgaThNUys+VjFLQiNbV1lYcltiTDFOLE5zNm4mLExlMm9ZVFJi",
+    "TE1AK1BwM29IN3FrbGg+OF5vSjhHcVcnb3JpVDNRZklRXjZtViE7czpcZ0s0cy5nWyg2KSEpZ0tSKCsuSz47QD5SRztrci05UVFb",
+    "KWEpLktwQSsrRmAjZW1LJk0jYU1qXmA7QCFtN2soTCYkYWNrSSxVKjI0aVNHR2MnYSwsJmosPmVCa1JCbzNwRmRKcl00dDdbO1Rd",
+    "S0RddTtvaFhaPUVzOV1WM2FcUDUjdEJOZTZ1SEVFQjZkWzJWaFhOOmBSP21WLUFqNClDSSlLWV4rYVB0RENKMGZBVVxqNjEsTCEm",
+    "cDxPXXMtJj1VVTBoKiQoPShJPW0mOVJuTSdkMFdPbyoyLWxSNFRFNkkhY2Rmb0w6UDFJNWktPldmYkg6VG1oVC9bQE1Cbl5DNStQ",
+    "YlQ2SkpHRCpfaiNiUGE/TnAyaEYuL1RzSllKQGBoX0dhcjo7QXFeM1gwZUI9bHE+NywxYk0pRGRKLWBZRVRIWEVLaHEycUNFWlpX",
+    "LFsiLUloWHBRbWxzLVFXK1I1blM5cXBfVWMkKEVgcytGMS9wQlNROFdPOm9aXURAYThsPWYjMkVOV2V0KW5LXyFeIzN0Wl5UUSk5",
+    "JDItc0w+YWdzJEMySVFEUHNqJ1xSUWI5KEdcYi1fbjxnIWVnXzcpKTY4Ok8nO1ZMVTlrS1tJSExxPCMuMC9Vb1pVT1NhR0k1STRH",
+    "JTgrLjVOK0tjYVNpXzRfK21MSHAkR2hhS3BXRVxXNyNWbj9bbDRbPScrPTY2ZVEvQXMjR0gpZGA2dWU8Klc/YW4zQ091QC9HTUtc",
+    "YSkjTVQ5Q1orblJUPFVpZUw/QFNEcC5WPStXTlUuOUtpcywwX2RbTTQ6VlQsMmpHRGtoZUpMcFU0KlJGUyM9MWcoTywzVG8xIWg0",
+    "M1hhJWU7M11nOzVaaGRpYzpBZWFbYkxOTFMuWTBFWTFuaDdkOXVgZ1FTRVI/XmEyV2w8Nys6cEZtSjQ6W3EwZEBaOV8pIlZqLSdq",
+    "RmQsXl9GQDA+bTRBN1xwMGduPlBrZ2deJEBcZzdARV1JVz1QPHRUIyMoK0M0OUpQMXJhPEcrODE4VWhaX0JpM0tWSkVZYT11OCc6",
+    "TGNjRkNRQUxUPTBCWDQ0MSJMZE0yaUxePmZzKktKU1Q+VTUxLjNeWy9rTWpQS1ExbktMYHQvNSRPY0ktJ2JjYFkraC44IV8/bnRv",
+    "MXNMZTFCI15TNENUKyNiJnJERixWNkhZLjYyP0VZPEdlWSxvYjVmZW5gKHVbYS9lOyJjKE9sKlZLZz9kbjkvanBhV09yMDVwTSs8",
+    "YWxjMzY6SDRiUFUxXEcvRDVvOmg8NVNDZWhOQFVlXzk2IUhsR1g9O2koTDZjQVM+KSRmSz1NUy9PUyRFcHRfU3UjLDI/VFFeVTFa",
+    "WVtVI0ZLTTVjIyxVRChvM2szZHFdOEVqODhHbyZmV2AmRmY2dEFMKVMnaVVzT3BLamdcTj5VJjZsaVRCUDgsbSlMYlZIOlljbk1X",
+    "ZSxtMDEtRHRJIjZdKkI8b21lPTE7QylzP2BYMyNBJGM2VFwwaEUwWzRaW2wtLUI8VERyaDlmdWI5Z0tRPmFpZTIvY3AsSTFcbjld",
+    "S2ZpQ3BpVVhwc1JmZTs3TCQuTFlVKFMxTWZaUi5jRVUsVF5BbkdCNGtBakUhU2snInVfRCRcODo/bV4rLkouZ2pYLTFVNUlRZGpi",
+    "M0E3bnJvNi4yMG07biMmQ0ksYDBlVWouM15KWlFdLVsrKVxmaDMzWCg0LkwsKk0rPy5rZWFyJDg8Ims4aEBdWVBVWCgicF81UyVb",
+    "VkUwQWE5anJgUlZeXUotWy45Ul8wKCRQVi1ETGFsZEMqW0E7ZD5EQSdmKGhGV2ZNTWpDb2RBKVM0KmVXXF49WzZHVThLZVo9PyZE",
+    "WFxXVGRDP0g0IS9OWEtvS09uYz0tQSY5JWdEW2M3ODBscSpbUCQ2UDdoUT1FcGBnPTdwViZ0RyxnRSxLZzUzOy8sVys0Wkc9SXVl",
+    "PWBDKlgzRk1GcyZQTDohQUxvYW5rOilyVD89QWZcUyo4WUxGM1ZPMjM0cDlvazwsI1dhUi1FYyNwNDFMY0ZGZzEpPC8nRHFVZGc6",
+    "QnJpSSpvJE4lZlNbT01yU3QxUCNMbVtHKDdSaiZqSitKXnRUK15BPi5yRXVNYzk1I1I2ZSZCWzRjJ3I9LEUtZVlQSURFak06Uy0i",
+    "WyhiTk9zNGpFUiRyTnBjSW1EajBrMV5sNkEmKElyXStcLDFjbTMsPzBwIjwyWGNSKFJuQy5gIywxVmxzZjY+UDhtYEgqSzM6RlVZ",
+    "XDtzPFtWPTU0cl4jN100WFVKJ2peI19cY3BnOFxlcXFeSHVqPjJwOUoiNTAsYFcjdEFeOTAtfj5lbmRzdHJlYW0KZW5kb2JqCnhy",
+    "ZWYKMCAxMgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyMiAwMDAwMCBuIAowMDAwMDAw",
+    "MjI5IDAwMDAwIG4gCjAwMDAwMDAzMzcgMDAwMDAgbiAKMDAwMDAwMDQ0NiAwMDAwMCBuIAowMDAwMDAwNjUxIDAwMDAwIG4gCjAw",
+    "MDAwMDA3NjEgMDAwMDAgbiAKMDAwMDAwMDk4NCAwMDAwMCBuIAowMDAwMDAxMDUzIDAwMDAwIG4gCjAwMDAwMDEzNDAgMDAwMDAg",
+    "biAKMDAwMDAwMTQwMCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxkNTQ0YzA3NzMwNjJkMWVhMGQ1ODU1NmYwZjE3N2ZjYT48",
+    "ZDU0NGMwNzczMDYyZDFlYTBkNTg1NTZmMGYxNzdmY2E+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRp",
+    "Z2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDkgMCBSCi9Sb290IDggMCBSCi9TaXplIDEyCj4+CnN0YXJ0eHJlZgo0MTIzCiUlRU9G",
+    "Cg=="
+  ].join("");
   document.querySelectorAll("[data-cv]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var blob = new Blob([resumeText], {type:"text/plain;charset=utf-8"});
+      var binary = atob(resumePdfBase64);
+      var bytes = new Uint8Array(binary.length);
+      for(var i=0;i<binary.length;i++){ bytes[i] = binary.charCodeAt(i); }
+      var blob = new Blob([bytes], {type:"application/pdf"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = url; a.download = "Levin_Kumar_Resume.txt";
+      a.href = url; a.download = "Levin_Kumar_Resume.pdf";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
     });
